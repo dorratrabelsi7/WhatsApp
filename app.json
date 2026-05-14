@@ -1,27 +1,49 @@
 {
   "expo": {
-    "name": "DorraTrabelsiWhatsApp",
+    "name": "WhatsApp",
     "slug": "DorraTrabelsiWhatsApp",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "icon": "./assets/logo.png",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/logo.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0a0033"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app uses the camera to send photos.",
+        "NSPhotoLibraryUsageDescription": "This app uses the photo library to share images.",
+        "NSLocationWhenInUseUsageDescription": "This app uses your location to share location messages."
+      }
     },
     "android": {
+      "package": "com.dorra.whatsapp",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/logo.png",
+        "backgroundColor": "#0a0033"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "CAMERA",
+        "READ_MEDIA_IMAGES",
+        "ACCESS_FINE_LOCATION"
+      ]
     },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow access to your photos.",
+          "cameraPermission": "Allow access to your camera."
+        }
+      ],
+      "expo-audio",
+      "expo-video"
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
     }
